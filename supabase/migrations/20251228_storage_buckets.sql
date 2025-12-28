@@ -1,0 +1,48 @@
+-- Create storage buckets for brands and products
+INSERT INTO storage.buckets (id, name, public) 
+VALUES 
+  ('brands', 'brands', true),
+  ('products', 'products', true)
+ON CONFLICT (id) DO NOTHING;
+
+-- Set up storage policies for brands bucket
+CREATE POLICY "Public can view brand images"
+ON storage.objects FOR SELECT
+TO public
+USING (bucket_id = 'brands');
+
+CREATE POLICY "Authenticated users can upload brand images"
+ON storage.objects FOR INSERT
+TO authenticated
+WITH CHECK (bucket_id = 'brands');
+
+CREATE POLICY "Authenticated users can update brand images"
+ON storage.objects FOR UPDATE
+TO authenticated
+USING (bucket_id = 'brands');
+
+CREATE POLICY "Authenticated users can delete brand images"
+ON storage.objects FOR DELETE
+TO authenticated
+USING (bucket_id = 'brands');
+
+-- Set up storage policies for products bucket
+CREATE POLICY "Public can view product images"
+ON storage.objects FOR SELECT
+TO public
+USING (bucket_id = 'products');
+
+CREATE POLICY "Authenticated users can upload product images"
+ON storage.objects FOR INSERT
+TO authenticated
+WITH CHECK (bucket_id = 'products');
+
+CREATE POLICY "Authenticated users can update product images"
+ON storage.objects FOR UPDATE
+TO authenticated
+USING (bucket_id = 'products');
+
+CREATE POLICY "Authenticated users can delete product images"
+ON storage.objects FOR DELETE
+TO authenticated
+USING (bucket_id = 'products');
